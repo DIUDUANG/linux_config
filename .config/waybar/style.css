@@ -1,0 +1,151 @@
+/* 全局设置 */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans CJK SC", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 0;
+}
+
+/* 1. 整个 Waybar 窗口背景完全透明 */
+window#waybar {
+    background-color: transparent;
+    color: #cdd6f4;
+}
+
+/* 2. 毛玻璃通用样式（半透明底色 + 微弱玻璃高光边框） */
+#workspaces,
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#tray,
+#bluetooth,
+#custom-weather,
+#window {
+    /* 最后一个参数 0.55 为透明度，可根据壁纸明暗在 0.35 ~ 0.7 之间调整 */
+    background-color: rgba(30, 30, 46, 0.55);
+    /* 1px 半透明白边，增强毛玻璃轮廓质感 */
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0 12px;
+    margin: 5px 4px;
+    border-radius: 12px;
+}
+
+/* 工作区内部微调 */
+#workspaces {
+    padding: 0 6px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    color: #bac2de;
+    background-color: transparent;
+    border-radius: 8px;
+    margin: 3px 2px;
+}
+
+#workspaces button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+    background-color: rgba(137, 180, 250, 0.85);
+    color: #11111b;
+}
+
+#workspaces button.urgent {
+    background-color: rgba(243, 139, 168, 0.85);
+    color: #11111b;
+}
+
+/* 鼠标悬停提示框毛玻璃效果 */
+tooltip {
+    background-color: rgba(30, 30, 46, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #cdd6f4;
+}
+
+/* 各模块文字点缀色 */
+#clock { color: #cba6f7; }
+#cpu { color: #89dceb; }
+#memory { color: #f9e2af; }
+#network { color: #a6e3a1; }
+#network.disconnected { color: #f38ba8; }
+#pulseaudio { color: #fab387; }
+#pulseaudio.muted { color: #7f849c; }
+#battery { color: #a6e3a1; }
+
+#battery.warning:not(.charging) {
+    color: #f9e2af;
+}
+
+#battery.critical:not(.charging) {
+    background-color: rgba(243, 139, 168, 0.85);
+    color: #11111b;
+}
+
+/*power_menu配置*/
+/* =========================================
+ * 电源菜单 (GTK Menu) 毛玻璃与 Catppuccin 风格
+ * ========================================= */
+
+/* 菜单整体容器：对齐 tooltip 和模块的半透明毛玻璃质感 */
+menu {
+    background-color: rgba(30, 30, 46, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 6px;
+}
+
+/* 单个菜单选项 */
+menuitem {
+    color: #cdd6f4;
+    background-color: transparent;
+    border-radius: 8px;
+    padding: 6px 14px;
+    margin: 2px 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* 悬停高亮效果：对齐工作区按钮的微弱白光 */
+menuitem:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+/* 针对特定危险/功能操作的专属点缀色（呼应你现有的模块色彩） */
+menuitem#suspend:hover {
+    color: #89dceb; /* 蓝色，同 #cpu */
+}
+
+menuitem#hibernate:hover {
+    color: #cba6f7; /* 紫色，同 #clock */
+}
+
+menuitem#reboot:hover {
+    color: #f9e2af; /* 黄色，同 #memory */
+}
+
+menuitem#shutdown:hover {
+    background-color: rgba(243, 139, 168, 0.85); /* 红色警告底色，同 #battery.critical */
+    color: #11111b;
+}
+
+/* 分割线 */
+separator {
+    background-color: rgba(255, 255, 255, 0.12);
+    min-height: 1px;
+    margin: 4px 8px;
+}

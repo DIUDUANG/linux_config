@@ -1,0 +1,184 @@
+{    
+    //高度20
+    "height": 20,
+
+    //顶部显示
+    "layer": "top",
+
+    //css修改就显示
+    "reload_style_on_change": true,
+
+    //是否禁用居中模块
+    "no-center": true,
+    //不同模块之间的间隔
+    "spacing": 0,
+    //左部模块
+    "modules-left": [
+        "custom/power",
+        "clock",
+        "custom/weather",
+        "hyprland/workspaces"
+    ],
+    //中间模块
+    "modules-center": [
+    ],
+    //右边模块
+    "modules-right": [
+        "network",
+        "cpu",
+        "memory",
+        "pulseaudio",
+        "backlight",
+        "battery",
+        "bluetooth",
+        "tray"
+    ],
+
+    //背光模块
+    "backlight": {
+        "interval": 5,
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""],
+        "min-brightness": 10
+    },
+
+    // 电池模块
+    "battery": {
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% 󰃨",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""]
+        
+    },
+
+    //cpu模块
+    "cpu": {
+        "interval": 1,
+	      "format": "{icon0}{icon1}{icon2}{icon3}{usage:>2}%",
+	      "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
+    },
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+	      "all-outputs": true,
+	      "format": "{name}: {icon}",
+	      "format-icons": {
+		        "urgent": "",
+		        "active": "",
+		        "default": ""
+	      }        
+    },
+
+
+    //托盘模块
+    "tray": {
+        "min-length": 9,
+	      "icon-size": 21,
+	      "spacing": 10,
+	      "icons": {
+	      },
+	      "orders": {
+		    "wechat": 99
+	      },
+	      "tooltip": false
+    },
+
+
+    //蓝牙模块
+    "bluetooth": {
+	      "format-on": "",
+        "format-off": "󰂲",
+	      "format-connected": "󰂱 {device_alias}" ,
+	      "tooltip-format": "{controller_alias}\t{controller_address}",
+	      "tooltip-format-connected": "{controller_alias} {controller_address}\n\n{device_enumerate}",
+	      "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+        "on-click": "bluetoothctl show | grep -q 'PowerState: off' && bluetoothctl power on || bluetoothctl power off"
+    },
+
+
+    //网络模块
+    "network": {
+        //网络接口改成自己
+	      //"interface": "wlp0s20f3",
+        "interval": 1,
+        "min-length": 15,
+        "family": "ipv4",
+	      "format": "{ifname}",
+	      "format-wifi": "{bandwidthDownBytes:=} {signalStrength:>}%",
+	      "format-ethernet": "{ifname} ",
+	      "tooltip-format": "{ifname}",
+	      "tooltip-format-wifi": "{essid} {signalStrength}%   \nup:{bandwidthUpBytes}\ndown:{bandwidthDownBytes}\nip:{ipaddr}/{cidr}",
+	      "tooltip-format-ethernet": "{ifname} ",
+	      "tooltip-format-disconnected": "Disconnected",
+	      "max-length": 50
+    },
+
+    //时间模块
+    "clock": {
+	  "interval": 1,
+    "tooltip": "true",
+	  "format": "{:%H:%M:%S}",
+    "tooltip-format": "{:%Y-%m-%d}"
+    },
+
+
+    //音量模块
+    "pulseaudio": {
+	      "format": "{volume}% {icon}",
+	      "format-bluetooth": "{volume}% {icon}",
+	      "format-muted": "",
+	      "format-icons": {
+		        "alsa_output.pci-0000_00_1f.3.analog-stereo": "",
+		        "alsa_output.pci-0000_00_1f.3.analog-stereo-muted": "",
+		        "headphone": "",
+		        "hands-free": "󰂑",
+		        "headset": "󰂑",
+		        "phone": "",
+		        "phone-muted": "",
+		        "portable": "",
+		        "car": "",
+		        "default": ["", ""]
+	      },
+	      "scroll-step": 1,
+    },
+
+
+    //内存模块
+    "memory": {
+	      "interval": 30,
+        "tooltip": "true",
+	      "format": "{}% 󰍳",
+        "tooltip-format": "{used}GiB in {total}GiB",
+	      "max-length": 10
+    },
+
+
+    //天气模块
+    "custom/weather": {
+        "interval": 1800,
+        "exec": "curl 'wttr.in/椒江?lang=zh-cn&m&format=%c%t+%C'"
+    },
+
+    //开关机模块
+    "custom/power": {
+        "format" : " ⏻ ",
+		    "tooltip": false,
+		    "menu": "on-click",
+		    "menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+		    "menu-actions": {
+			      "shutdown": "shutdown",
+			      "reboot": "reboot",
+			      "suspend": "sudo systemctl suspend",
+			      "hibernate": "sudo systemctl hibernate"
+		    }
+    }
+
+}
