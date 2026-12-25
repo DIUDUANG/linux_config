@@ -1,0 +1,10 @@
+icons=0
+default-timeout=5000
+layer=top
+background-color=#1e1e2ecc
+text-color=#cdd6f4
+border-color=#89b4faaa
+border-size=2
+border-radius=8
+[mode=do-not-disturb]
+invisible=0
